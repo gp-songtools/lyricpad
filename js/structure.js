@@ -73,7 +73,7 @@ Write the way people talk:
 
 Section descriptions can mix story or mood with sound and production notes (instruments, vocal style, effects, mix, like "drum machine", "falsetto", "drenched in delay"). Use the mood and any story or line-by-line directions; never turn the sound notes into lyrics.
 
-Hit every syllable count - each line is being fitted to a melody - and count carefully, with natural word stress. If a count can only be hit with a line that doesn't make sense, be one syllable off instead; sense comes first. Lines that share a rhyme letter within a section end on rhyming words (a near rhyme is fine if it sings well); a letter used only once doesn't need to rhyme. Rhyme letters start over in each section.
+The syllable counts are targets, not strict rules: each line is being fitted to a melody, so aim for the count with natural word stress, but a line a syllable or two over or under is fine when it reads and sings better. Lines that share a rhyme letter within a section should end on words that rhyme or nearly rhyme: near rhymes and slant rhymes (same vowel sound, close consonants, like time/mine, home/alone, back/that) are just as good as perfect ones, and usually better than a forced perfect rhyme. A letter used only once doesn't need to rhyme. Rhyme letters start over in each section.
 
 Work one section at a time, in order. Before moving on, read the section back as plain speech: if any line would confuse a listener or sounds like random images, rewrite it.
 

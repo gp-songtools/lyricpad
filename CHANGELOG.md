@@ -10,7 +10,7 @@ All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, 
 
 ### Fixed
 
-- **Write a whole song from a structure** could come out as a string of odd, unconnected images, with words picked only to rhyme. The AI is now told the song must make sense first: a clear story about your Topic / feel, lines a real person could say, a few details that belong to the story, and no strange words just to land a rhyme. Sound notes in section tags (like *drum machine* or *drenched in delay*) set the mood but are no longer written into the lyrics. Rather than write a line that makes no sense, it may miss a syllable count by one (shown as, e.g., *7 of 8*).
+- **Write a whole song from a structure** could come out as a string of odd, unconnected images, with words picked only to rhyme. The AI is now told the song must make sense first: a clear story about your Topic / feel, lines a real person could say, a few details that belong to the story, and no strange words just to land a rhyme. Sound notes in section tags (like *drum machine* or *drenched in delay*) set the mood but are no longer written into the lyrics. Syllable counts and rhymes are now targets rather than strict rules: a line may be a syllable or two off when it reads better (shown as, e.g., *7 of 8*), and near rhymes like *time / mine* are as welcome as perfect ones.
 
 ## 2026-11-24 — Songs in GP Song Tools folders
 

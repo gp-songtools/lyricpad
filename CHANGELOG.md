@@ -2,6 +2,12 @@
 
 All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, so entries are grouped by date. The version shown in the page footer is a content hash, not a release number.
 
+## 2026-11-28 — Less AI-sounding lyrics
+
+### Changed
+
+- **Write a whole song from a structure** now asks the AI to write like a person talks: concrete details instead of named feelings, everyday words (or the slang of an era or place if your Topic / feel or a section description mentions one), no stock AI words like *neon* or *echoes*, no predictable rhymes like *fire / desire*, and no forced contrasts or question-and-answer lines. It may use *...* for a breath and *!* for a shout, which don't change the syllable count.
+
 ## 2026-11-24 — Songs in GP Song Tools folders
 
 ### Added

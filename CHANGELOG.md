@@ -2,6 +2,12 @@
 
 All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, so entries are grouped by date. The version shown in the page footer is a content hash, not a release number.
 
+## 2026-12-01
+
+### Changed
+
+- The Song spec panel now lists the **Mozart AI style** section, where GP Blueprint saves its Mozart AI (Hans 2.0) prompt.
+
 ## 2026-11-28 — Less AI-sounding lyrics
 
 ### Changed

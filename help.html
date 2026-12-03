@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
   <title>Lyricpad Help</title>
   <meta name="description" content="How to use Lyricpad: syllable counts, rhymes, thesaurus, AI line suggestions and saving songs.">
-  <link rel="stylesheet" href="css/pages.css?v=3df6b652">
+  <link rel="stylesheet" href="css/pages.css?v=687773ee">
   <script>
     // Match the theme chosen in the app.
     (function () {
@@ -136,6 +136,15 @@
     <li>Each line shows its real syllable count, highlighted when it hits the target; a miss shows the count and the target, e.g. <i>7 of 8</i>. Use <span class="btn">Replace song</span> (Ctrl/Cmd+Z undoes), <span class="btn">Add to end</span> or <span class="btn">Copy</span>, then polish lines with the rest of the tab.</li>
   </ol>
   <div class="tip">A whole song is a bigger job than a few lines: it can take a minute, and with <b>Fast mode</b> off the syllable counts are usually closer.</div>
+
+  <h3 id="writer">Writing in your own style</h3>
+  <p>A <b>writer file</b> tells the AI how one songwriter thinks and writes, with their songs as examples. Penprint, a skill for Claude, makes one from your own songs and an interview.</p>
+  <ol>
+    <li>In the <b>Suggest lines</b> tab, expand <b>Writer file</b> and press <span class="btn">Open writer file</span>.</li>
+    <li>Choose your <i>.writer.md</i> file. <b>Suggest lines</b> and <b>Write lyrics</b> now follow that style instead of Lyricpad's own. Line counts, syllables and rhymes work as before.</li>
+    <li>Press <span class="btn">Remove</span> to go back to Lyricpad's style.</li>
+  </ol>
+  <div class="tip">The whole file, songs included, goes to your AI provider with each request, so requests cost a little more.</div>
 
   <h3 id="songspec">The song spec</h3>
   <p>The GP Song Tools share one <b>song spec</b> per song: a file each tool fills in its own part of (GP Blueprint's style and structure, Idea Wizard's idea, Lyricpad's lyrics…), kept in this browser so the next tool you open can read it. The <b>Song spec</b> panel under the editor shows what's in it, who wrote each part and when. There you can <b>Clear</b> a part, start a <b>New song</b>, <b>Open file…</b> or <b>Download</b> the file to keep it or hand it to Claude.</p>

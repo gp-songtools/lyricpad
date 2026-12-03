@@ -2,7 +2,8 @@
 // The key is kept in this browser only (localStorage, or sessionStorage if "remember" is off)
 // and is sent straight to the provider - never anywhere else.
 
-import { parseStructure, buildSongPrompt, assembleSong, parseSongAnswer, SONG_SYSTEM_PROMPT } from "./structure.js?v=3df6b652";
+import { parseStructure, buildSongPrompt, assembleSong, parseSongAnswer, songSystemPrompt } from "./structure.js?v=687773ee";
+import { parseWriter, writerContext, WRITER_STYLE, loadWriter, saveWriter } from "./writer.js?v=687773ee";
 
 const CLAUDE_MODELS = [
   { id: "claude-opus-5-5", label: "Claude Opus 5.5 — best writing (~2¢ per request)" },
@@ -13,9 +14,11 @@ const GEMINI_API = "https://generativelanguage.googleapis.com/v1beta";
 const GEMINI_DEFAULT = "gemini-3.6-flash";
 const SDK_URL = new URL("../vendor/anthropic-sdk-1.3.0.js", import.meta.url).href;
 
-const SYSTEM_PROMPT = `You are a lyric-writing collaborator helping a songwriter. You suggest lines they might use, in the voice, tone and point of view of the song so far.
+// Lyricpad's own style. A writer file takes its place.
+const SUGGEST_STYLE = `Write lines that sound sung, not written: concrete images, natural word stress, plain words over fancy ones, no clichés unless twisted.`;
+const suggestSystemPrompt = (writer) => `You are a lyric-writing collaborator helping a songwriter. You suggest lines they might use, in the voice, tone and point of view of the song so far.
 
-Write lines that sound sung, not written: concrete images, natural word stress, plain words over fancy ones, no clichés unless twisted. Unless asked to reword a line, each suggestion should be a genuinely different idea, not small rewordings of one line. When asked to reword a line, keep its meaning, imagery and tone and change only the phrasing.
+${writer ? WRITER_STYLE : SUGGEST_STYLE} Unless asked to reword a line, each suggestion should be a genuinely different idea, not small rewordings of one line. When asked to reword a line, keep its meaning, imagery and tone and change only the phrasing.
 
 When a syllable count is requested, count carefully and hit it exactly - the songwriter is fitting the line to a melody. When a rhyme is requested, end the line on a word that rhymes (a near rhyme is acceptable if it sings well). When a line must begin or end with given words, use those words exactly as written and count them in the syllable total.
 
@@ -69,7 +72,7 @@ const SONG_GEMINI_SCHEMA = {
   required: ["sections"],
 };
 
-async function askClaude({ key, model, user, fast, system = SYSTEM_PROMPT, schema = SUGGEST_SCHEMA, parse = parseSuggestions }) {
+async function askClaude({ key, model, user, fast, system, writer, schema = SUGGEST_SCHEMA, parse = parseSuggestions }) {
   anthropicModule ||= await import(SDK_URL);
   const Anthropic = anthropicModule.default;
   // The key belongs to the person using this page and goes only to api.anthropic.com.
@@ -77,7 +80,8 @@ async function askClaude({ key, model, user, fast, system = SYSTEM_PROMPT, schem
   const params = {
     model,
     max_tokens: 16000,
-    system,
+    // A writer file is long and the same every time, so it goes first and is cached: repeat requests cost much less.
+    system: writer ? [{ type: "text", text: writerContext(writer), cache_control: { type: "ephemeral" } }, { type: "text", text: system }] : system,
     messages: [{ role: "user", content: user }],
     // Fast mode: least thinking. (Thinking can't be switched off on these models; effort is the control.)
     output_config: { effort: fast ? "low" : "medium", format: { type: "json_schema", schema } },
@@ -129,11 +133,11 @@ async function listGeminiModels(key) {
 
 // Fast mode asks for the least thinking. Not every Gemini model accepts every level,
 // so if one is rejected, retry with the next.
-async function askGemini({ key, model, user, fast, system = SYSTEM_PROMPT, geminiSchema = SUGGEST_GEMINI_SCHEMA, parse = parseSuggestions }) {
+async function askGemini({ key, model, user, fast, system, writer, geminiSchema = SUGGEST_GEMINI_SCHEMA, parse = parseSuggestions }) {
   const levels = fast ? ["minimal", "low", null] : [null];
   for (let i = 0; i < levels.length; i++) {
     try {
-      return await askGeminiOnce({ key, model, user, thinkingLevel: levels[i], system, geminiSchema, parse });
+      return await askGeminiOnce({ key, model, user, thinkingLevel: levels[i], system: writer ? `${writerContext(writer)}\n\n${system}` : system, geminiSchema, parse });
     } catch (err) {
       const last = i === levels.length - 1;
       if (last || !(err.status === 400 && /thinking/i.test(err.message))) throw err;
@@ -309,6 +313,33 @@ export function initSuggest(editor) {
     updateSummary();
     editor.toast("Key removed from this browser");
   });
+
+  // ---- writer file ----
+  // Optional: the AI writes in the style of the person the file describes, until it's removed.
+  const wr = { summary: $("writerSummary"), open: $("writerOpen"), file: $("writerFile"), remove: $("writerRemove"), note: $("writerNote") };
+  let writer = loadWriter();
+  function renderWriter(error = "") {
+    wr.summary.textContent = writer ? `in use: ${writer.name}` : "none";
+    wr.open.textContent = writer ? "Open a different file" : "Open writer file";
+    wr.remove.hidden = !writer;
+    wr.note.className = error ? "error" : "hint small";
+    wr.note.textContent = error || (writer ? `Suggest lines and Write lyrics now follow “${writer.name}”.` : "Suggest lines and Write lyrics use Lyricpad's own style.");
+  }
+  wr.open.addEventListener("click", () => wr.file.click());
+  wr.file.addEventListener("change", async () => {
+    const file = wr.file.files[0];
+    wr.file.value = ""; // so the same file can be opened again after an edit
+    if (!file) return;
+    try {
+      const source = await file.text();
+      writer = parseWriter(source);
+      const kept = saveWriter(source);
+      renderWriter();
+      if (!kept) editor.toast("This browser couldn't keep the file, so open it again next time");
+    } catch (err) { renderWriter(err.message || String(err)); }
+  });
+  wr.remove.addEventListener("click", () => { writer = null; saveWriter(null); renderWriter(); wr.open.focus(); });
+  renderWriter();
 
   // Topic is remembered per browser.
   els.topic.value = readStore("localStorage", "topic") || "";
@@ -498,7 +529,9 @@ export function initSuggest(editor) {
     els.go.textContent = "Thinking…";
     els.out.innerHTML = `<p class="hint">Asking ${p === "claude" ? "Claude" : "Gemini"}…</p>`;
     try {
-      const list = await (p === "claude" ? askClaude : askGemini)({ key, model, user: buildPrompt(req), fast: els.fast.checked });
+      const list = await (p === "claude" ? askClaude : askGemini)({
+        key, model, user: buildPrompt(req), fast: els.fast.checked, system: suggestSystemPrompt(writer), writer,
+      });
       if (!list.length) throw new Error("No suggestions came back. Try again.");
       renderSuggestions(list, forIndex, forMode, syllables, { starts: req.startsWith, ends: req.endsWith });
     } catch (err) {
@@ -603,7 +636,7 @@ export function initSuggest(editor) {
       const written = await (p === "claude" ? askClaude : askGemini)({
         key, model, fast: els.fast.checked,
         user: buildSongPrompt({ title: editor.context().title, topic, structure: forStructure }),
-        system: SONG_SYSTEM_PROMPT, schema: SONG_SCHEMA, geminiSchema: SONG_GEMINI_SCHEMA, parse: parseSongAnswer,
+        system: songSystemPrompt(writer), writer, schema: SONG_SCHEMA, geminiSchema: SONG_GEMINI_SCHEMA, parse: parseSongAnswer,
       });
       if (!written.some((lines) => lines.length)) throw new Error("No lyrics came back. Try again.");
       renderSong(forStructure, written);

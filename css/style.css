@@ -360,6 +360,7 @@ button.linkish:hover { background: none; color: var(--ink); }
 .settings[open] summary { border-bottom: 1px solid var(--line); }
 .settings-body { display: flex; flex-direction: column; gap: .7rem; padding: .8rem 0 .9rem; }
 .settings-body button { align-self: flex-start; }
+.writer-acts { display: flex; flex-wrap: wrap; gap: .5rem; }
 .hint.small { font-size: var(--fs-sm); margin: 0; font-weight: 400; }
 .hint a { color: var(--accent-ink); }
 .error { color: var(--danger); font-size: var(--fs-sm); font-weight: 500; }

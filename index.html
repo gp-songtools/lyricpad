@@ -16,7 +16,7 @@
       if (t !== "auto") document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=3df6b652">
+  <link rel="stylesheet" href="css/style.css?v=9631a58c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -149,6 +149,20 @@
             </div>
           </details>
 
+          <details class="settings" id="writerBox">
+            <summary>Writer file <span class="muted">(<span id="writerSummary">none</span>)</span></summary>
+            <div class="settings-body">
+              <p class="hint small">A writer file tells the AI how one songwriter thinks and writes, so its lyrics sound like them. <a href="help.html#writer" target="_blank" rel="noopener">How to get one</a></p>
+              <p class="hint small">The file is kept in this browser. Each AI request sends all of it, including the songs in it, to the provider you picked.</p>
+              <div class="writer-acts">
+                <button type="button" id="writerOpen">Open writer file</button>
+                <button type="button" id="writerRemove" hidden>Remove</button>
+                <input type="file" id="writerFile" accept=".md,.txt,text/markdown,text/plain" hidden>
+              </div>
+              <p class="hint small" id="writerNote" role="status"></p>
+            </div>
+          </details>
+
           <div id="specIn" class="spec-in" hidden></div>
 
           <label class="field">Topic / feel
@@ -218,7 +232,7 @@
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="https://gp-songtools.github.io/toolsmenu/privacy.html#credits" target="_blank" rel="noopener">Credits</a>
-    <button type="button" id="version" class="ver" data-build="3df6b652" data-date="2026-12-01" title="Click to check whether a newer version is available">Version 3df6b652, 2026-12-01</button>
+    <button type="button" id="version" class="ver" data-build="9631a58c" data-date="2026-12-04" title="Click to check whether a newer version is available">Version 9631a58c, 2026-12-04</button>
   </footer>
   <dialog id="songsDialog" class="songs-dialog" aria-labelledby="songsTitle">
     <div class="dlg-head">
@@ -249,7 +263,7 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/app.js?v=3df6b652"></script>
+  <script type="module" src="js/app.js?v=9631a58c"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c5b0c69f74b496998f02d0e1f651bd5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

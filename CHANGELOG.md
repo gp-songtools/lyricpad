@@ -2,6 +2,12 @@
 
 All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, so entries are grouped by date. The version shown in the page footer is a content hash, not a release number.
 
+## 2026-12-03
+
+### Added
+
+- **Writer file** (Suggest lines tab): open a file that describes how one songwriter thinks and writes, and **Suggest lines** and **Write lyrics** follow their style instead of Lyricpad's. Make the file with [Penprint](https://gp-songtools.github.io/toolsmenu/penprint/), a skill for Claude, or fill in a template; [Help](./help.html#writer) has the steps. Without one, nothing changes.
+
 ## 2026-12-01
 
 ### Changed

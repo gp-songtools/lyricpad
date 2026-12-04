@@ -2,7 +2,7 @@
 // (format spec: docs/structure-format.md in gp-songtools/gp-blueprint), builds the AI
 // request, and assembles the answer into lyrics with the section tags. No DOM code here.
 
-import { WRITER_STYLE } from "./writer.js?v=687773ee";
+import { WRITER_STYLE } from "./writer.js?v=e15889a0";
 
 // One value per lyric line. A shorter syllable pattern repeats as-is; each repeat of a shorter
 // rhyme pattern gets fresh letters (ABAB over 8 lines -> ABABCDCD), matching GP Blueprint.
@@ -74,18 +74,19 @@ Write the way people talk:
 - No forced contrasts ("not just X, it's Y"), no rhetorical question answered in the next line, no lists of three abstract nouns, no tacked-on "-ing" phrases.
 - Feelings can stay mixed or unresolved; don't end on a tidy moral unless the topic asks for it. Choruses carry the hook; repeat the hook on purpose rather than swapping in synonyms.`;
 
-const SONG_RULES = `Section descriptions can mix story or mood with sound and production notes (instruments, vocal style, effects, mix, like "drum machine", "falsetto", "drenched in delay"). Use the mood and any story or line-by-line directions; never turn the sound notes into lyrics.
+// A writer file has its own way of checking a section, so the plain speech check is only for Lyricpad's own style.
+const songRules = (writer) => `Section descriptions can mix story or mood with sound and production notes (instruments, vocal style, effects, mix, like "drum machine", "falsetto", "drenched in delay"). Use the mood and any story or line-by-line directions; never turn the sound notes into lyrics.
 
 The syllable counts are targets, not strict rules: each line is being fitted to a melody, so aim for the count with natural word stress, but a line a syllable or two over or under is fine when it reads and sings better. Lines that share a rhyme letter within a section should end on words that rhyme or nearly rhyme: near rhymes and slant rhymes (same vowel sound, close consonants, like time/mine, home/alone, back/that) are just as good as perfect ones, and usually better than a forced perfect rhyme. A letter used only once doesn't need to rhyme. Rhyme letters start over in each section.
 
-Work one section at a time, in order. Before moving on, read the section back as plain speech: if any line would confuse a listener or sounds like random images, rewrite it.
+Work one section at a time, in order.${writer ? "" : " Before moving on, read the section back as plain speech: if any line would confuse a listener or sounds like random images, rewrite it."}
 
 For delivery you may use "..." for a pause or breath and "!" for a shout, sparingly. Spell words normally (syllables are checked against a dictionary). No em dashes, emojis or quotation marks in the lines.
 
 Do not reuse or paraphrase lines from existing songs. Return only the lyric lines, without section tags.`;
 
 /** The instructions for writing a song, in Lyricpad's style or a writer file's. */
-export const songSystemPrompt = (writer) => [SONG_INTRO, writer ? WRITER_STYLE : SONG_STYLE, SONG_RULES].join("\n\n");
+export const songSystemPrompt = (writer) => [SONG_INTRO, writer ? WRITER_STYLE : SONG_STYLE, songRules(writer)].join("\n\n");
 
 /** The user message for a song: one numbered entry per sung section, with a template per line. */
 export function buildSongPrompt({ title, topic, structure }) {

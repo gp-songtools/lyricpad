@@ -24,5 +24,7 @@ test("a writer file replaces Lyricpad's style and keeps the rules about form", (
   assert.doesNotMatch(theirs, /Not "poetic"|neon/);
   assert.ok(theirs.includes(WRITER_STYLE));
   for (const s of [own, theirs]) assert.match(s, /syllable counts are targets[\s\S]*Return only the lyric lines/);
+  assert.match(own, /read the section back as plain speech/);
+  assert.doesNotMatch(theirs, /plain speech/);
   assert.match(writerContext(parseWriter(FILE)), /Plain words/);
 });

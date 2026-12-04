@@ -6,7 +6,7 @@ All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, 
 
 ### Added
 
-- **Writer file** (Suggest lines tab): open a file that describes how one songwriter thinks and writes, and **Suggest lines** and **Write lyrics** follow their style instead of Lyricpad's. Penprint, a skill for Claude, makes the file from your own songs. Without one, nothing changes.
+- **Writer file** (Suggest lines tab): open a file that describes how one songwriter thinks and writes, and **Suggest lines** and **Write lyrics** follow their style instead of Lyricpad's. Make the file with [Penprint](https://gp-songtools.github.io/toolsmenu/penprint/), a skill for Claude, or fill in a template; [Help](./help.html#writer) has the steps. Without one, nothing changes.
 
 ## 2026-12-01
 

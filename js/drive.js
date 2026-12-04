@@ -7,11 +7,11 @@
 // The access token (Google gives one hour) is kept in localStorage, so reopening the page
 // within the hour doesn't need another sign-in; nothing is sent anywhere except Google.
 
-import { GOOGLE_CLIENT_ID } from "./config.js?v=e15889a0";
+import { GOOGLE_CLIENT_ID } from "./config.js?v=9631a58c";
 import {
   fileName, titleFrom, isTxt, folderNameFor, moveTargets, freeFileName, batches,
   lyricsFoldersQuery, songFilesQuery, sameTitle, FOLDER_MIME, UNTITLED,
-} from "./drivehelpers.js?v=e15889a0"; // also loads songdrive.js (global SongDrive)
+} from "./drivehelpers.js?v=9631a58c"; // also loads songdrive.js (global SongDrive)
 
 const SD = globalThis.SongDrive;
 

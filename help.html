@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
   <title>Lyricpad Help</title>
   <meta name="description" content="How to use Lyricpad: syllable counts, rhymes, thesaurus, AI line suggestions and saving songs.">
-  <link rel="stylesheet" href="css/pages.css?v=e15889a0">
+  <link rel="stylesheet" href="css/pages.css?v=9631a58c">
   <script>
     // Match the theme chosen in the app.
     (function () {
@@ -138,13 +138,26 @@
   <div class="tip">A whole song is a bigger job than a few lines: it can take a minute, and with <b>Fast mode</b> off the syllable counts are usually closer.</div>
 
   <h3 id="writer">Writing in your own style</h3>
-  <p>A <b>writer file</b> tells the AI how one songwriter thinks and writes, with their songs as examples. Penprint, a skill for Claude, makes one from your own songs and an interview.</p>
+  <p>A <b>writer file</b> tells the AI how one songwriter thinks and writes, with their songs as examples. You can make one with Penprint, a free download for Claude, or fill in a template.</p>
+  <h4>Make it with Penprint</h4>
+  <ol>
+    <li>Download <a href="https://gp-songtools.github.io/toolsmenu/penprint/" target="_blank" rel="noopener">Penprint</a> and add it to Claude as a skill. Its page shows how.</li>
+    <li>Gather five or more songs whose words you wrote yourself. Ten or more is better. Leave out any with lines written by AI, or the file will learn to sound like AI.</li>
+    <li>In a new Claude chat, attach or paste the songs and ask: <i>“Use Penprint to build my songwriting skill and a writer file for Lyricpad.”</i></li>
+    <li>Answer its questions about how you write. “Not sure” and “skip” are fine.</li>
+    <li>Take the blind test it offers: you pick which lyrics sound more like you, without knowing which came from your skill.</li>
+    <li>Save the <i>.writer.md</i> file it gives you.</li>
+  </ol>
+  <h4>Make it without Claude</h4>
+  <p>Download the template from <a href="https://gp-songtools.github.io/toolsmenu/penprint/#template" target="_blank" rel="noopener">Penprint's page</a>. Fill it in yourself, or give it to another AI with your songs and ask it to fill it in.</p>
+  <h4>Use it in Lyricpad</h4>
   <ol>
     <li>In the <b>Suggest lines</b> tab, expand <b>Writer file</b> and press <span class="btn">Open writer file</span>.</li>
     <li>Choose your <i>.writer.md</i> file. <b>Suggest lines</b> and <b>Write lyrics</b> now follow that style instead of Lyricpad's own. Line counts, syllables and rhymes work as before.</li>
     <li>Press <span class="btn">Remove</span> to go back to Lyricpad's style.</li>
   </ol>
-  <div class="tip">The whole file, songs included, goes to your AI provider with each request, so requests cost a little more.</div>
+  <div class="tip">The whole file, songs included, goes to your AI provider with each request, so requests cost a little more. It contains your lyrics, so share it only with people you trust.</div>
+  <p>The lyrics won't sound exactly like you. If something is off, change the file (it's plain text) and open it again.</p>
 
   <h3 id="songspec">The song spec</h3>
   <p>The GP Song Tools share one <b>song spec</b> per song: a file each tool fills in its own part of (GP Blueprint's style and structure, Idea Wizard's idea, Lyricpad's lyrics…), kept in this browser so the next tool you open can read it. The <b>Song spec</b> panel under the editor shows what's in it, who wrote each part and when. There you can <b>Clear</b> a part, start a <b>New song</b>, <b>Open file…</b> or <b>Download</b> the file to keep it or hand it to Claude.</p>

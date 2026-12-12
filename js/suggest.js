@@ -2,8 +2,8 @@
 // The key is kept in this browser only (localStorage, or sessionStorage if "remember" is off)
 // and is sent straight to the provider - never anywhere else.
 
-import { parseStructure, buildSongPrompt, assembleSong, parseSongAnswer, songSystemPrompt } from "./structure.js?v=9631a58c";
-import { parseWriter, writerContext, WRITER_STYLE, loadWriter, saveWriter } from "./writer.js?v=9631a58c";
+import { parseStructure, buildSongPrompt, assembleSong, parseSongAnswer, songSystemPrompt } from "./structure.js?v=a23f2b27";
+import { parseWriter, writerContext, WRITER_STYLE, loadWriter, saveWriter } from "./writer.js?v=a23f2b27";
 
 const CLAUDE_MODELS = [
   { id: "claude-opus-5-5", label: "Claude Opus 5.5 — best writing (~2¢ per request)" },

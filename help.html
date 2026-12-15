@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
   <title>Lyricpad Help</title>
   <meta name="description" content="How to use Lyricpad: syllable counts, rhymes, thesaurus, AI line suggestions and saving songs.">
-  <link rel="stylesheet" href="css/pages.css?v=f65123a3">
+  <link rel="stylesheet" href="css/pages.css?v=b3760884">
   <script>
     // Match the theme chosen in the app.
     (function () {
@@ -163,7 +163,7 @@
   <p>The GP Song Tools share one <b>song spec</b> per song: a file each tool fills in its own part of (GP Blueprint's style and structure, Idea Wizard's idea, Lyricpad's lyrics…), kept in this browser so the next tool you open can read it. The <b>Song spec</b> panel under the editor shows what's in it, who wrote each part and when. There you can <b>Clear</b> a part, start a <b>New song</b>, <b>Open file…</b> or <b>Download</b> the file to keep it or hand it to Claude.</p>
   <ul>
     <li><b>From the song spec</b> (Suggest lines tab) appears when there's something to use. <b>Structure</b> lists GP Blueprint's and Idea Wizard's structures; the newest one that isn't out of date is picked first. <span class="btn">Use structure</span> fills the structure box. <span class="btn">Use as topic</span> and <span class="btn">Use as title</span> take Idea Wizard's idea. It's all optional: type your own instead whenever you like.</li>
-    <li><b>Copy ▾ › Add to song spec</b> saves your lyrics exactly as written, with their [tags], and the title. Suno reads the song's sections from the tags, so Lyricpad warns you if there are none.</li>
+    <li><b>Copy ▾ › Add to song spec</b> saves your lyrics exactly as written, with their [tags], and the title. It also rewrites the song spec's Mozart AI lyrics (plain tags) and ACE-Step lyrics (ACE-Step tags) from them. Suno reads the song's sections from the tags, so Lyricpad warns you if there are none.</li>
   </ul>
 
   <h2 id="saving">Saving songs</h2>
@@ -175,7 +175,7 @@
     <li><b>Staying connected:</b> Google gives Lyricpad one hour of Drive access at a time, and it lasts even if you close the tab. When the hour is nearly up, the next time you tap a button Lyricpad asks Google for another hour. You may see Google's window open and close by itself. If you've been away longer than that, auto-save pauses (the bar says so) until you tap any button or press <span class="btn">Save</span>. Typing never opens Google's window.</li>
     <li><span class="btn">Songs</span> lists the songs in all your song folders to open on any device (the one you have open is marked), and starts a <b>New song</b>.</li>
     <li><span class="btn">Export .txt</span> downloads the song as a text file.</li>
-    <li><b>Copy ▾ › Add to song spec</b> puts the lyrics (with [tags]) and title into the <a href="#songspec">song spec</a> the GP Song Tools share. Drive keeps saving just the lyrics, as a .txt in the song's <b>lyrics</b> folder.</li>
+    <li><b>Copy ▾ › Add to song spec</b> puts the lyrics (with [tags]), the Mozart AI and ACE-Step copies of them, and the title into the <a href="#songspec">song spec</a> the GP Song Tools share. Drive keeps saving just the lyrics, as a .txt in the song's <b>lyrics</b> folder.</li>
     <li>The <b>Song spec</b> panel also has <span class="btn">Save to Drive</span>, <span class="btn">Open from Drive…</span> and <span class="btn">Sign out of Drive</span> for the song spec file itself. They use the same Google sign-in as Lyricpad's own <span class="btn">Save</span>, so you sign in once. Signing out in either place signs you out of both.</li>
     <li><span class="btn">Copy ▾</span> puts the song on your clipboard, ready to paste anywhere. Choose <b>Copy lyrics</b> for the text exactly as written, or <b>Copy without [tags]</b> to remove everything in square brackets, like <i>[Verse 1]</i>, <i>[Chorus]</i> or <i>[x2]</i>. Lines that held only a tag are dropped, and blank lines between sections are kept. Tick <b>Include the song title at the top</b> to add the title (Lyricpad remembers this choice). Your lyrics in the editor are never changed.</li>
     <li>If you edit the same song on two devices, Lyricpad notices, stops auto-saving, and asks before overwriting the other version.</li>

@@ -49,7 +49,7 @@ Hand-written, unknown to every tool.
 // section's leading blank line to the section above it, though no byte of that section changed).
 function notOwned(doc) {
   return {
-    sections: doc.sections.filter((s) => s.id !== "lyrics").map((s) => s.head + s.lines.join("")),
+    sections: doc.sections.filter((s) => !["lyrics", "mozart-lyrics", "ace-step-lyrics"].includes(s.id)).map((s) => s.head + s.lines.join("")),
     settings: (doc.fm?.items || []).filter((x) => !["title", "schema_version"].includes(x.key)).map((x) => x.line),
     pre: doc.pre.join(""),
   };
@@ -121,6 +121,19 @@ test("warnings before saving: no [tags], over 5000 characters", () => {
   assert.deepEqual(lyricsProblems(LYRICS), []);
   assert.deepEqual(lyricsProblems("just words\nno tags"), ["notags"]);
   assert.deepEqual(lyricsProblems("[Verse]\n" + "x".repeat(5000)), ["toolong"]);
+});
+
+test("saving rewrites Mozart AI lyrics and ACE-Step lyrics from Lyricpad's lyrics, replacing Blueprint's", () => {
+  const doc = S.parse("");
+  S.setSection(doc, "mozart-lyrics", "[VERSE]\nBlueprint draft", { by: "gp-blueprint" });
+  S.setSection(doc, "ace-step-lyrics", "[Verse]\nBlueprint draft", { by: "gp-blueprint" });
+  const lyrics = "[VERSE 1|soft|sparse|extra]\nMy line\n\n[CHORUS: big, loud]\nSing it";
+  specWriteLyrics(doc, { lyrics });
+  const back = S.parse(S.serialize(doc));
+  assert.equal(S.section(back, "mozart-lyrics").body.trim(), "[VERSE 1]\nMy line\n\n[CHORUS]\nSing it");
+  assert.equal(S.section(back, "ace-step-lyrics").body.trim(), "[Verse 1 - soft, sparse]\nMy line\n\n[Chorus - big, loud]\nSing it");
+  assert.equal(S.section(back, "lyrics").body, lyrics);
+  assert.equal(S.validate(back).filter((i) => i.level === "error").length, 0);
 });
 
 test("asks before replacing lyrics edited by hand, not its own", () => {

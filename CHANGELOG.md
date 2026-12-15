@@ -2,6 +2,12 @@
 
 All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, so entries are grouped by date. The version shown in the page footer is a content hash, not a release number.
 
+## 2026-12-15
+
+### Fixed
+
+- **Copy › Add to song spec** now also fills **Mozart AI lyrics** (plain section tags like [VERSE]) and **ACE-Step lyrics** (tags like [Chorus - big, loud]) from your lyrics. Before, they kept GP Blueprint's draft lyrics.
+
 ## 2026-12-03
 
 ### Added

@@ -2,7 +2,7 @@
 // Lyricpad owns Lyrics (with [section] tags, ready for Suno) and the title. It only reads the
 // structures (GP Blueprint's Structure, Idea Wizard's Idea structure) and Idea Wizard's Idea, and
 // works the same without them. No DOM code here.
-import "./songspec.js?v=f65123a3"; // copy of gp-songtools/toolsmenu songspec/songspec.js; sets globalThis.SongSpec
+import "./songspec.js?v=b3760884"; // copy of gp-songtools/toolsmenu songspec/songspec.js; sets globalThis.SongSpec
 
 export const SongSpec = globalThis.SongSpec;
 export const TOOL = "lyricpad";
@@ -57,9 +57,43 @@ export function lyricsProblems(lyrics) {
   return out;
 }
 
-/** Write the lyrics (exactly as written, tags kept) and the title. `used` = spec sections they came from. */
+const TAG_LINE = /^\[([^\]]*)\]$/;
+
+/** The lyrics with every section-tag line cut to its name, e.g. "[CHORUS|euphoric|…]" -> "[CHORUS]" (for Mozart AI). */
+export function plainTags(lyrics) {
+  return String(lyrics || "").split("\n").map((line) => {
+    const m = line.trim().match(TAG_LINE);
+    if (!m) return line;
+    const name = m[1].split(/[|:]/)[0].trim().toUpperCase();
+    return name ? `[${name}]` : line;
+  }).join("\n");
+}
+
+/** The lyrics with section tags in ACE-Step's form, "[CHORUS|a|b|c]" or "[CHORUS: a, b]" -> "[Chorus - a, b]" (two descriptors at most). */
+export function aceTags(lyrics) {
+  return String(lyrics || "").split("\n").map((line) => {
+    const m = line.trim().match(TAG_LINE);
+    if (!m) return line;
+    const cut = m[1].search(/[|:]/);
+    const head = cut < 0 ? m[1] : m[1].slice(0, cut);
+    const name = head.trim().toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+    if (!name) return line;
+    const details = cut < 0 ? [] : m[1].slice(cut + 1).split(/[|,]/).map((x) => x.trim()).filter(Boolean).slice(0, 2);
+    return details.length ? `[${name} - ${details.join(", ")}]` : `[${name}]`;
+  }).join("\n");
+}
+
+/**
+ * Write the lyrics (exactly as written, tags kept) and the title. `used` = spec sections they came from.
+ * Also rewrites Mozart AI lyrics (plain tags) and ACE-Step lyrics ([Name - details] tags) from the same lyrics
+ * (library 1.8.0+), so they never keep GP Blueprint's draft.
+ */
 export function specWriteLyrics(doc, { title = "", lyrics, used = [], at } = {}) {
   S.setSection(doc, "lyrics", lyrics, { by: TOOL, from: used, at });
+  const has = (id) => S.SECTIONS.some((x) => x.id === id);
+  const text = (lyrics || "").trim() ? lyrics : "";
+  if (has("mozart-lyrics")) S.setSection(doc, "mozart-lyrics", text ? plainTags(text) : "", { by: TOOL, at });
+  if (has("ace-step-lyrics")) S.setSection(doc, "ace-step-lyrics", text ? aceTags(text) : "", { by: TOOL, at });
   S.setSetting(doc, "title", title.trim(), { by: TOOL });
   return doc;
 }

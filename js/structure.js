@@ -2,7 +2,7 @@
 // (format spec: docs/structure-format.md in gp-songtools/gp-blueprint), builds the AI
 // request, and assembles the answer into lyrics with the section tags. No DOM code here.
 
-import { WRITER_STYLE } from "./writer.js?v=f65123a3";
+import { WRITER_STYLE } from "./writer.js?v=b3760884";
 
 // One value per lyric line. A shorter syllable pattern repeats as-is; each repeat of a shorter
 // rhyme pattern gets fresh letters (ABAB over 8 lines -> ABABCDCD), matching GP Blueprint.

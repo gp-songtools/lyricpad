@@ -1,6 +1,6 @@
 // Pure helpers for Lyricpad's Google Drive saving (no DOM, no network): naming and query building.
 // The folder layout is GP Song Tools / <title> / lyrics / <title>.txt (format: toolsmenu songspec/SPEC.md, section 8).
-import "./songdrive.js?v=b3760884"; // copy of gp-songtools/toolsmenu songspec/songdrive.js; sets globalThis.SongDrive
+import "./songdrive.js?v=89b5162c"; // copy of gp-songtools/toolsmenu songspec/songdrive.js; sets globalThis.SongDrive
 
 export const UNTITLED = "Untitled song";
 

@@ -1,11 +1,11 @@
 // The "?v=" stamps make browsers fetch matching copies of every file after an update
 // (tools/stamp-version.sh sets them). Data files get the same stamp via VERSION.
-import { Lexicon, guessSyllables } from "./phonetics.js?v=b3760884";
-import { initSuggest } from "./suggest.js?v=b3760884";
-import { initThesaurus } from "./thesaurus.js?v=b3760884";
-import { initDrive } from "./drive.js?v=b3760884";
-import { findRhymes } from "./rhymemap.js?v=b3760884";
-import { initSpec } from "./specui.js?v=b3760884";
+import { Lexicon, guessSyllables } from "./phonetics.js?v=89b5162c";
+import { initSuggest } from "./suggest.js?v=89b5162c";
+import { initThesaurus } from "./thesaurus.js?v=89b5162c";
+import { initDrive } from "./drive.js?v=89b5162c";
+import { findRhymes } from "./rhymemap.js?v=89b5162c";
+import { initSpec } from "./specui.js?v=89b5162c";
 
 const VERSION = new URL(import.meta.url).search;
 

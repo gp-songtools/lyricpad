@@ -2,7 +2,7 @@
 // (format spec: docs/structure-format.md in gp-songtools/gp-blueprint), builds the AI
 // request, and assembles the answer into lyrics with the section tags. No DOM code here.
 
-import { WRITER_STYLE } from "./writer.js?v=b3760884";
+import { WRITER_STYLE } from "./writer.js?v=89b5162c";
 
 // One value per lyric line. A shorter syllable pattern repeats as-is; each repeat of a shorter
 // rhyme pattern gets fresh letters (ABAB over 8 lines -> ABABCDCD), matching GP Blueprint.
@@ -76,6 +76,13 @@ Write the way people talk:
 
 // A writer file has its own way of checking a section, so the plain speech check is only for Lyricpad's own style.
 const songRules = (writer) => `Section descriptions can mix story or mood with sound and production notes (instruments, vocal style, effects, mix, like "drum machine", "falsetto", "drenched in delay"). Use the mood and any story or line-by-line directions; never turn the sound notes into lyrics.
+
+Give each section its job in the song. When a section has its own description, follow that first. A writer file, when there is one, decides how the song sounds; these jobs decide what each section is for.
+- Verse: sets the scene and moves the story on, with specific detail. Each later verse adds something new (a new place, a later time, a turn of events) instead of restating the first. Good ways in: start in the middle of something happening, with an object that matters to the story, with a plain statement of where the singer is at, or with a real question that stays open. A verse can end on something unresolved that the chorus answers.
+- Pre-chorus: builds pressure toward the chorus. It turns from what is happening to what it is doing to the singer: a feeling rising, an honest contradiction between what they say and what they feel, a push forward. Its words get a little more general, setting up the chorus.
+- Chorus: the heart of the song, said simply. Lead with the main idea or the hook (the title, if there is one), in short phrases that are easy to sing back. It should make sense on its own and still fit each time it comes back after a verse.
+- Bridge: something new that changes how the chorus reads: a different angle or time, a confession, a memory, or a "what if". It should feel like a fresh section, not another verse.
+- Intro, outro, post-chorus and hook: keep them short. An intro can set the mood or hint at the hook. A post-chorus or hook repeats a short phrase from the chorus. An outro brings back the hook or leaves the story on a closing moment.
 
 The syllable counts are targets, not strict rules: each line is being fitted to a melody, so aim for the count with natural word stress, but a line a syllable or two over or under is fine when it reads and sings better. Lines that share a rhyme letter within a section should end on words that rhyme or nearly rhyme: near rhymes and slant rhymes (same vowel sound, close consonants, like time/mine, home/alone, back/that) are just as good as perfect ones, and usually better than a forced perfect rhyme. A letter used only once doesn't need to rhyme. Rhyme letters start over in each section.
 

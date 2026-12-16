@@ -2,6 +2,12 @@
 
 All notable changes to Lyricpad, newest first. Lyricpad has no version numbers, so entries are grouped by date. The version shown in the page footer is a content hash, not a release number.
 
+## 2026-12-16
+
+### Changed
+
+- **Write a whole song from a structure** now gives each section its job: verses set the scene and each one adds something new, the pre-chorus builds pressure, the chorus says the heart of the song simply and leads with the hook, and the bridge brings a new angle that changes how the chorus reads. A section's own description still comes first, and it works with writer files too.
+
 ## 2026-12-15
 
 ### Fixed
